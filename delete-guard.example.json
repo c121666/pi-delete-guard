@@ -1,0 +1,22 @@
+{
+  "trashDir": "~/.pi/agent/trash",
+  "retentionDays": 14,
+  "allowPatterns": [
+    "**/node_modules",
+    "**/node_modules/**",
+    "**/dist/**",
+    "**/.cache/**",
+    "**/__pycache__/**",
+    "**/*.log",
+    "**/*.tmp",
+    "/tmp/**",
+    "/private/tmp/**",
+    "/var/folders/**",
+    "**/AppData/Local/Temp/**"
+  ],
+  "backupWriteOverwrite": true,
+  "maxBackupBytes": 2097152,
+  "logFile": "~/.pi/agent/delete-guard.log",
+  "notifyOnStart": true,
+  "logMv": true
+}

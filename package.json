@@ -1,0 +1,11 @@
+{
+  "name": "pi-delete-guard",
+  "version": "0.1.0",
+  "description": "把 pi 的删除改成进回收站，并拒绝会丢内容的 git 操作",
+  "keywords": ["pi-package"],
+  "license": "MIT",
+  "pi": {
+    "extensions": ["./extensions/delete-guard.ts"],
+    "skills": ["./skills"]
+  }
+}

@@ -21,6 +21,25 @@ pi install git:github.com/<你>/pi-delete-guard@v1
 pi -e <这个目录>
 ```
 
+卸载：`pi remove <这个目录>`。
+
+## 多机复用
+
+这个目录本身就是一个 pi package，推到 git 之后每台机器一条命令：
+
+```bash
+# 首次（本地）
+git init && git add -A && git commit -m "init"
+git remote add origin git@github.com:<你>/pi-delete-guard.git && git push -u origin main
+
+# 其它机器
+pi install git:github.com/<你>/pi-delete-guard@v1
+```
+
+之后改动用 `pi update --extensions` 同步。没有 git 也能用：把整个目录拷过去，再 `pi install <路径>`。
+
+装到多台机器时唯一要注意的是配置差异：`trashDir`、`logFile` 默认都落在 `$PI_CODING_AGENT_DIR`（默认 `~/.pi/agent`）下，所以不用改；只有你想把回收站放到别处时才需要写 `delete-guard.json`。
+
 ## 行为
 
 | 场景 | 处理 |
